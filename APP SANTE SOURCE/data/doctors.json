@@ -1,0 +1,11 @@
+{
+  "doctors": [
+    {
+      "id": "D001",
+      "name": "Dr. Martin",
+      "specialty": "Généraliste",
+      "password": "Doctor123"
+    }
+  ],
+  "next_id": 2
+}

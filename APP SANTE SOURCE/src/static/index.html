@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dossier Médical Numérique</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!-- Messages de notification -->
+    <div id="notification" class="notification"></div>
+
+    <div id="app">
+      <!-- Page de connexion -->
+      <div id="loginPage" class="page active">
+        <div class="login-container">
+          <div class="login-header">
+            <i class="fas fa-heartbeat"></i>
+            <h1>Dossier Médical Numérique</h1>
+            <p>Système de gestion des dossiers de santé</p>
+          </div>
+
+          <div class="login-tabs">
+            <button
+              type="button"
+              class="tab-btn active"
+              onclick="switchTab('patient')"
+            >
+              <i class="fas fa-user"></i>
+              Patient
+            </button>
+            <button type="button" class="tab-btn" onclick="switchTab('doctor')">
+              <i class="fas fa-user-md"></i>
+              Médecin
+            </button>
+          </div>
+
+          <form id="loginForm" class="login-form">
+            <div class="form-group">
+              <label for="userId">ID Utilisateur</label>
+              <input type="text" id="userId" name="userId" required />
+            </div>
+            <div class="form-group">
+              <label for="password">Mot de passe</label>
+              <input type="password" id="password" name="password" required />
+            </div>
+            <button type="submit" class="btn-primary">
+              <i class="fas fa-sign-in-alt"></i>
+              Se connecter
+            </button>
+          </form>
+
+          <div class="login-footer">
+            <button
+              type="button"
+              onclick="showRegisterPage()"
+              class="btn-secondary"
+            >
+              <i class="fas fa-user-plus"></i>
+              Inscription Patient
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Page d'inscription -->
+      <div id="registerPage" class="page">
+        <div class="register-container">
+          <div class="register-header">
+            <button type="button" onclick="showLoginPage()" class="back-btn">
+              <i class="fas fa-arrow-left"></i>
+            </button>
+            <h2>Inscription Patient</h2>
+          </div>
+
+          <form id="registerForm" class="register-form">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="lastName">Nom</label>
+                <input type="text" id="lastName" name="lastName" required />
+              </div>
+              <div class="form-group">
+                <label for="firstName">Prénom</label>
+                <input type="text" id="firstName" name="firstName" required />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="gender">Sexe</label>
+                <select id="gender" name="gender" required>
+                  <option value="">Sélectionner</option>
+                  <option value="Homme">Homme</option>
+                  <option value="Femme">Femme</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="birthDate">Date de naissance</label>
+                <input type="date" id="birthDate" name="birthDate" required />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="birthPlace">Lieu de naissance</label>
+              <input type="text" id="birthPlace" name="birthPlace" required />
+            </div>
+
+            <div class="form-group">
+              <label for="bloodGroup">Groupe sanguin</label>
+              <select id="bloodGroup" name="bloodGroup" required>
+                <option value="">Sélectionner</option>
+                <option value="A+">A+</option>
+                <option value="A-">A-</option>
+                <option value="B+">B+</option>
+                <option value="B-">B-</option>
+                <option value="AB+">AB+</option>
+                <option value="AB-">AB-</option>
+                <option value="O+">O+</option>
+                <option value="O-">O-</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="medicalHistory">Antécédents médicaux</label>
+              <textarea
+                id="medicalHistory"
+                name="medicalHistory"
+                rows="3"
+              ></textarea>
+            </div>
+
+            <div class="form-group">
+              <label for="allergies">Allergies connues</label>
+              <textarea id="allergies" name="allergies" rows="3"></textarea>
+            </div>
+
+            <div class="form-group">
+              <label for="emergencyContact">Contact d'urgence</label>
+              <input
+                type="text"
+                id="emergencyContact"
+                name="emergencyContact"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="regPassword">Mot de passe</label>
+              <input
+                type="password"
+                id="regPassword"
+                name="regPassword"
+                required
+              />
+              <small>Minimum 8 caractères, 1 majuscule, 1 chiffre</small>
+            </div>
+
+            <button type="submit" class="btn-primary">
+              <i class="fas fa-user-plus"></i>
+              S'inscrire
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Dashboard Patient -->
+      <div id="patientDashboard" class="page">
+        <nav class="navbar">
+          <div class="nav-brand">
+            <i class="fas fa-heartbeat"></i>
+            <span>DMN - Patient</span>
+          </div>
+          <div class="nav-user">
+            <span id="patientName">Patient</span>
+            <button type="button" onclick="logout()" class="btn-logout">
+              <i class="fas fa-sign-out-alt"></i>
+            </button>
+          </div>
+        </nav>
+
+        <div class="dashboard-container">
+          <div class="sidebar">
+            <div class="menu-item active" onclick="showPatientSection('info')">
+              <i class="fas fa-user"></i>
+              <span>Mes informations</span>
+            </div>
+            <div class="menu-item" onclick="showPatientSection('appointments')">
+              <i class="fas fa-calendar-alt"></i>
+              <span>Mes rendez-vous</span>
+            </div>
+            <div class="menu-item" onclick="showPatientSection('vaccines')">
+              <i class="fas fa-syringe"></i>
+              <span>Mes vaccins</span>
+            </div>
+            <div class="menu-item" onclick="showPatientSection('exams')">
+              <i class="fas fa-microscope"></i>
+              <span>Mes examens</span>
+            </div>
+            <div
+              class="menu-item"
+              onclick="showPatientSection('consultations')"
+            >
+              <i class="fas fa-notes-medical"></i>
+              <span>Mes consultations</span>
+            </div>
+            <div class="menu-item" onclick="showPatientSection('ai')">
+              <i class="fas fa-robot"></i>
+              <span>Assistant IA</span>
+            </div>
+          </div>
+
+          <div class="main-content">
+            <div id="patientContent">
+              <!-- Le contenu sera chargé dynamiquement -->
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dashboard Médecin -->
+      <div id="doctorDashboard" class="page">
+        <nav class="navbar">
+          <div class="nav-brand">
+            <i class="fas fa-heartbeat"></i>
+            <span>DMN - Médecin</span>
+          </div>
+          <div class="nav-user">
+            <span id="doctorName">Médecin</span>
+            <button type="button" onclick="logout()" class="btn-logout">
+              <i class="fas fa-sign-out-alt"></i>
+            </button>
+          </div>
+        </nav>
+
+        <div class="dashboard-container">
+          <div class="sidebar">
+            <div
+              class="menu-item active"
+              onclick="showDoctorSection('consultations')"
+            >
+              <i class="fas fa-notes-medical"></i>
+              <span>Mes consultations</span>
+            </div>
+            <div
+              class="menu-item"
+              onclick="showDoctorSection('newConsultation')"
+            >
+              <i class="fas fa-plus-circle"></i>
+              <span>Nouvelle consultation</span>
+            </div>
+            <div class="menu-item" onclick="showDoctorSection('prescribeExam')">
+              <i class="fas fa-microscope"></i>
+              <span>Prescrire examen</span>
+            </div>
+            <div class="menu-item" onclick="showDoctorSection('addVaccine')">
+              <i class="fas fa-syringe"></i>
+              <span>Ajouter vaccin</span>
+            </div>
+            <div
+              class="menu-item"
+              onclick="showDoctorSection('scheduleAppointment')"
+            >
+              <i class="fas fa-calendar-plus"></i>
+              <span>Programmer RDV</span>
+            </div>
+          </div>
+
+          <div class="main-content">
+            <div id="doctorContent">
+              <!-- Le contenu sera chargé dynamiquement -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
